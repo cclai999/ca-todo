@@ -1,7 +1,14 @@
 ## git history
 - step1. 加入 domain model & use cases test
 - step2. 加入 use cases 實作, input & output port, and in-memory repository 實作. pass all use cases test.
-
+- step3. 實作 Web 適配器層和 REST API
+  - 建立 APIFlask REST 端點 (web/routes.py)
+  - 實作 Marshmallow 驗證 schemas (web/schemas.py)
+  - 建立依賴注入工廠 (composition/factory.py)
+  - 新增整合測試 (integration/test_api.py)
+  - 提供環境設定範例 (.env-example)
+  - 完整的 HTTP API: POST, GET, PATCH, DELETE /todos
+  - 更新主程式以啟動 Web 伺服器
 
 ## 架構
 
