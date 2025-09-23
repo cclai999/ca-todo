@@ -1,3 +1,8 @@
+## git history
+- step1. 加入 domain model & use cases test
+- step2. 加入 use cases 實作, input & output port, and in-memory repository 實作. pass all use cases test.
+
+
 ## 架構
 
 這是一個採用乾淨架構的待辦事項應用程式，具有清楚的關注點分離：
@@ -38,6 +43,14 @@
 
 #### 單元測試 (`src/tests/unit/`)
 - **使用案例測試**: 使用 pytest 和 fixtures 進行儲存庫模擬，專注於業務邏輯和 Domain Model 驗證
-  - 涵蓋所有 5 個 use cases: Create, Get, List, Update, Delete
-  - 包含邊界情況測試 (不存在項目、空 repository、部分更新)
-  - Domain Model 業務邏輯整合測試
+  - **CreateTodoUseCase**: 測試待辦事項創建和業務邏輯驗證
+  - **GetTodoUseCase**: 測試獲取待辦事項，包含不存在項目的處理
+  - **ListTodosUseCase**: 測試列出所有待辦事項，包含空 repository 情況
+  - **UpdateTodoUseCase**: 測試完整更新、部分更新、不存在項目更新
+  - **DeleteTodoUseCase**: 測試刪除待辦事項，包含不存在項目的處理
+
+- **業務邏輯驗證**:
+  - Domain Model 與 Use Case 的完整整合測試
+  - 部分更新邏輯驗證 (只更新標題或狀態)
+  - 狀態轉換測試 (completed ↔ incomplete)
+  - 邊界情況處理 (空數據、不存在項目)
