@@ -9,18 +9,18 @@ def create_app_use_cases():
     repo_type = os.getenv("REPO_TYPE", "in_memory")
 
     if repo_type == "postgres":
-        # from src.adapter.persistence.sqlalchemy_repository import SqlAlchemyTodoRepository
+        from src.adapter.persistence.sqlalchemy_repository import SqlAlchemyTodoRepository
         dsn = os.getenv("POSTGRES_DSN")
-        # repository = SqlAlchemyTodoRepository(database_url=dsn)
+        repository = SqlAlchemyTodoRepository(database_url=dsn)
     elif repo_type == "sqlite":
-        # from src.adapter.persistence.sqlalchemy_repository import SqlAlchemyTodoRepository
+        from src.adapter.persistence.sqlalchemy_repository import SqlAlchemyTodoRepository
         db_path = os.getenv("SQLITE_DB_PATH", "todos.db")
         # SQLite 連線字串轉換
         if db_path == ":memory:":
             database_url = "sqlite:///:memory:"
         else:
             database_url = f"sqlite:///{db_path}"
-        # repository = SqlAlchemyTodoRepository(database_url=database_url)
+        repository = SqlAlchemyTodoRepository(database_url=database_url)
     elif repo_type == "mongo":
         # from src.adapter.persistence.mongo_repository import MongoTodoRepository
         uri = os.getenv("MONGO_URI", "mongodb://todo_app_user:todo_app_password@localhost:27017/todo_db")

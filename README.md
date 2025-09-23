@@ -9,6 +9,14 @@
   - 提供環境設定範例 (.env-example)
   - 完整的 HTTP API: POST, GET, PATCH, DELETE /todos
   - 更新主程式以啟動 Web 伺服器
+- step4. 實作 SQLAlchemy persistence adapter
+  - 建立 ORM 模型定義 (models.py)
+  - 實作 Domain ↔ ORM 轉換器 (mappers.py)
+  - 實作 SQLAlchemy Repository (sqlalchemy_repository.py)
+  - 支援 PostgreSQL 和 SQLite 資料庫
+  - 新增 SQLAlchemy Repository 單元測試
+  - 提供 PostgreSQL Docker Compose 設定
+  - 遵循 Clean Architecture 持久化層設計
 
 ## 架構
 
