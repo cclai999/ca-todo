@@ -1,0 +1,49 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+
+# Database files
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker volumes and data
+deployment/postgres_data/
+deployment/mongo_data/
+
+# Test files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+
+# macOS
+.DS_Store
+.DS_Store?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Linux
+*~
+
+# Claude Code guidance file
+CLAUDE.md

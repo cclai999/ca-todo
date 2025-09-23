@@ -1,0 +1,43 @@
+## 架構
+
+這是一個採用乾淨架構的待辦事項應用程式，具有清楚的關注點分離：
+
+### 層級結構
+- **領域層** (`src/domain/`): 核心業務實體和邏輯
+  - `TodoItem`: 主要實體，包含業務規則 (mark_as_completed, mark_as_incomplete, update_title)
+
+- **應用層** (`src/application/`): 使用案例和介面
+  - `ports/repository.py`: 抽象儲存庫介面
+  - `ports/dtos.py`: 請求/回應 DTO，使用 Pydantic 驗證
+  - `use_cases/`: 個別使用案例實作 (建立、取得、列表、更新、刪除)
+
+- **適配器層** (`src/adapter/`): 外部關注點和實作
+  - `persistence/`: 儲存庫實作，採用 Domain Model 與 ORM Model 分離設計
+    - `models.py`: SQLAlchemy ORM 模型定義
+    - `mappers.py`: Domain Model ↔ ORM Model 轉換器
+    - `in_memory_repository.py`: 記憶體實作
+    - `sqlalchemy_repository.py`: 統一的 SQLAlchemy 實作 (支援 PostgreSQL 和 SQLite)
+    - `mongo_repository.py`: MongoDB + PyMongo 實作
+  - `web/routes.py`: APIFlask REST 端點
+  - `web/schemas.py`: Marshmallow 驗證 schemas
+  - `composition/factory.py`: 依賴注入工廠
+
+### 依賴注入模式
+應用程式在 `src/adapter/composition/factory.py` 使用工廠模式，根據環境設定配置依賴項。工廠會使用適當的儲存庫實作建立使用案例。
+
+### API 結構
+在 `src/adapter/web/routes.py` 的 RESTful 端點：
+- `POST /todos` - 建立待辦事項
+- `GET /todos/<id>` - 取得特定待辦事項
+- `GET /todos` - 列出所有待辦事項
+- `PATCH /todos/<id>` - 更新待辦事項
+- `DELETE /todos/<id>` - 刪除待辦事項
+
+### 測試
+專案包含兩種測試層級：
+
+#### 單元測試 (`src/tests/unit/`)
+- **使用案例測試**: 使用 pytest 和 fixtures 進行儲存庫模擬，專注於業務邏輯和 Domain Model 驗證
+  - 涵蓋所有 5 個 use cases: Create, Get, List, Update, Delete
+  - 包含邊界情況測試 (不存在項目、空 repository、部分更新)
+  - Domain Model 業務邏輯整合測試
