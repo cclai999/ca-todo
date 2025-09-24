@@ -22,10 +22,10 @@ def create_app_use_cases():
             database_url = f"sqlite:///{db_path}"
         repository = SqlAlchemyTodoRepository(database_url=database_url)
     elif repo_type == "mongo":
-        # from src.adapter.persistence.mongo_repository import MongoTodoRepository
+        from src.adapter.persistence.mongo_repository import MongoTodoRepository
         uri = os.getenv("MONGO_URI", "mongodb://todo_app_user:todo_app_password@localhost:27017/todo_db")
         database = os.getenv("MONGO_DATABASE", "todo_db")
-        # repository = MongoTodoRepository(uri=uri, database=database)
+        repository = MongoTodoRepository(uri=uri, database=database)
     else:
         # 預設或備用，例如記憶體倉儲
         from src.adapter.persistence.in_memory_repository import InMemoryTodoRepository
